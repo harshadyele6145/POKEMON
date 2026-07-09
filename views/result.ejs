@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Explorer</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="pokemon-card">
+
+    <img
+        src="<%= pokemon.sprites.other['official-artwork'].front_default %>"
+        alt="<%= pokemon.name %>"
+        class="pokemon-img"
+    >
+
+    <h1><%= pokemon.name.toUpperCase() %></h1>
+
+    <span class="pokemon-id">#<%= pokemon.id %></span>
+
+    <div class="type-box">
+        <% pokemon.types.forEach(type => { %>
+            <span class="type">
+                <%= type.type.name %>
+            </span>
+        <% }) %>
+    </div>
+
+    <div class="info">
+
+        <div class="item">
+            <h3>Height</h3>
+            <p><%= pokemon.height %></p>
+        </div>
+
+        <div class="item">
+            <h3>Weight</h3>
+            <p><%= pokemon.weight %></p>
+        </div>
+
+        <div class="item">
+            <h3>Experience</h3>
+            <p><%= pokemon.base_experience %></p>
+        </div>
+
+    </div>
+
+    <h2>Abilities</h2>
+
+    <ul>
+
+        <% pokemon.abilities.forEach(ability=>{ %>
+
+            <li><%= ability.ability.name %></li>
+
+        <% }) %>
+
+    </ul>
+
+    <h2>Stats</h2>
+
+    <div class="stat">
+        ❤️ HP
+        <progress value="<%= pokemon.stats[0].base_stat %>" max="255"></progress>
+        <%= pokemon.stats[0].base_stat %>
+    </div>
+
+    <div class="stat">
+        ⚔️ Attack
+        <progress value="<%= pokemon.stats[1].base_stat %>" max="255"></progress>
+        <%= pokemon.stats[1].base_stat %>
+    </div>
+
+    <div class="stat">
+        🛡️ Defense
+        <progress value="<%= pokemon.stats[2].base_stat %>" max="255"></progress>
+        <%= pokemon.stats[2].base_stat %>
+    </div>
+
+    <div class="stat">
+        ⚡ Speed
+        <progress value="<%= pokemon.stats[5].base_stat %>" max="255"></progress>
+        <%= pokemon.stats[5].base_stat %>
+    </div>
+
+    <a href="/" class="back-btn">
+        🔍 Search Again
+    </a>
+
+</div>
+
+</body>
+</html>
